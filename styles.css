@@ -559,6 +559,11 @@ nav {
   background: var(--tile-bg);
 }
 
+/* Study Buddy screenshots vary in width: show each in full, letterboxed top/bottom */
+#tile-study-buddy .carousel-slide img {
+  object-fit: contain;
+}
+
 /* ════════════════════════════════
    RESUME
 ════════════════════════════════ */
