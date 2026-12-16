@@ -11,7 +11,8 @@
   --ink: #1c1c1c;
   --ink-light: #4a4a4a;
   --rule: #c8bfb0;
-  --live-accent: #efa636;
+  --live-accent: #a8dba0;
+  --archived-accent: #efa636;
   --shadow: 0 8px 32px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.08);
   --shadow-tile: 0 6px 24px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.07);
 }
@@ -310,14 +311,15 @@ nav {
   margin-bottom: 10px;
 }
 
-.tile-headline-live {
+.tile-headline-status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
 }
 
-.project-live-badge {
+.project-live-badge,
+.project-archived-badge {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -334,7 +336,12 @@ nav {
   text-transform: uppercase;
 }
 
-.project-live-badge svg {
+.project-archived-badge {
+  background: var(--archived-accent);
+}
+
+.project-live-badge svg,
+.project-archived-badge svg {
   width: 12px;
   height: 12px;
   flex-shrink: 0;
