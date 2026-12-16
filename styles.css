@@ -11,6 +11,7 @@
   --ink: #1c1c1c;
   --ink-light: #4a4a4a;
   --rule: #c8bfb0;
+  --live-accent: #efa636;
   --shadow: 0 8px 32px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.08);
   --shadow-tile: 0 6px 24px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.07);
 }
@@ -307,6 +308,36 @@ nav {
   line-height: 1.28;
   color: var(--ink);
   margin-bottom: 10px;
+}
+
+.tile-headline-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.project-live-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 5px 5px 2px 2px;
+  background: var(--live-accent);
+  color: var(--ink);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-live-badge svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
 }
 
 .tile-copy {

@@ -79,12 +79,12 @@
   <!-- ── PROJECT DIRECTORY (fixed, outside .section so its tab fade-in transform can't hijack position:fixed) ── -->
   <nav class="project-directory" id="project-directory" aria-label="Project directory">
     <div class="project-directory-label">Directory</div>
-    <a href="#tile-travel-tracker" class="project-directory-link active">Expedition: Travel Atlas (live)</a>
+    <a href="#tile-travel-tracker" class="project-directory-link active">Expedition: Travel Atlas</a>
     <a href="#tile-study-buddy" class="project-directory-link">Study Buddy</a>
     <a href="#tile-api-lab" class="project-directory-link">API Lab</a>
-    <a href="#tile-math" class="project-directory-link">Math Flashcards (live)</a>
+    <a href="#tile-math" class="project-directory-link">Math Flashcards</a>
     <a href="#tile-food" class="project-directory-link">Food Recommendations</a>
-    <a href="#tile-website" class="project-directory-link">Website (live)</a>
+    <a href="#tile-website" class="project-directory-link">Website</a>
   </nav>
 
   <!-- ── MAIN ── -->
@@ -549,14 +549,69 @@
   <div class="newspaper-grid">
     <!-- TILE 0 — Expedition: Travel Atlas (live) -->
 <div class="news-tile" id="tile-travel-tracker">
-  <div class="tile-photo">
-    <img src="resources/projects-images/travel-tracker-1.png" alt="Expedition: Travel Atlas" />
-  </div>
+  <div class="tile-photo tile-carousel">
+    <div class="carousel-track" id="track-expedition">
+      <div class="carousel-slide-triple">
+        <div class="triple-photo">
+          <img src="resources/projects-images/expedition-1.png" alt="Expedition: Travel Atlas screenshot 1" />
+        </div>
+        <div class="triple-photo">
+          <img src="resources/projects-images/expedition-2.png" alt="Expedition: Travel Atlas screenshot 2" />
+        </div>
+        <div class="triple-photo">
+          <img src="resources/projects-images/expedition-3.png" alt="Expedition: Travel Atlas screenshot 3" />
+        </div>
+      </div>
+      <div class="carousel-slide-triple">
+        <div class="triple-photo">
+          <img src="resources/projects-images/expedition-4.png" alt="Expedition: Travel Atlas screenshot 4" />
+        </div>
+        <div class="triple-photo">
+          <img src="resources/projects-images/expedition-5.png" alt="Expedition: Travel Atlas screenshot 5" />
+        </div>
+        <div class="triple-photo">
+          <img src="resources/projects-images/expedition-6.png" alt="Expedition: Travel Atlas screenshot 6" />
+        </div>
+      </div>
+      <div class="carousel-slide-triple">
+        <div class="triple-photo">
+          <img src="resources/projects-images/expedition-7.png" alt="Expedition: Travel Atlas screenshot 7" />
+        </div>
+        <div class="triple-photo">
+          <img src="resources/projects-images/expedition-8.png" alt="Expedition: Travel Atlas screenshot 8" />
+        </div>
+        <div class="triple-photo">
+          <img src="resources/projects-images/expedition-9.png" alt="Expedition: Travel Atlas screenshot 9" />
+        </div>
+      </div>
+    </div><!-- closes carousel-track -->
+    <button class="carousel-btn carousel-prev" onclick="slidePair('expedition',-1)" aria-label="Previous Expedition screenshots">&#8249;</button>
+    <button class="carousel-btn carousel-next" onclick="slidePair('expedition', 1)" aria-label="Next Expedition screenshots">&#8250;</button>
+    <div class="carousel-dots" id="dots-expedition">
+      <button class="carousel-dot active" onclick="goToPair('expedition',0)" aria-label="Show Expedition screenshots 1 to 3"></button>
+      <button class="carousel-dot" onclick="goToPair('expedition',1)" aria-label="Show Expedition screenshots 4 to 6"></button>
+      <button class="carousel-dot" onclick="goToPair('expedition',2)" aria-label="Show Expedition screenshots 7 to 9"></button>
+    </div>
+  </div><!-- closes tile-photo tile-carousel -->
   <div class="tile-body">
-    <div class="tile-kicker">Web App / Firebase / Leaflet</div>
-    <div class="tile-headline">Expedition: Travel Atlas</div>
-    <p class="tile-copy">A quick and easy application to track all of the National Parks, States, and Countries that you have visited
-      with the ability to save memories and favorite parts about each area. Sign in using your Google Authentication to save your own profile and share your map with others!</p>
+    <div class="tile-headline tile-headline-live">
+      <span>Expedition: Travel Atlas</span>
+      <span class="project-live-badge">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="1.75" fill="currentColor" stroke="none" />
+          <path d="M4.8 4.8a4.5 4.5 0 0 0 0 6.4m6.4-6.4a4.5 4.5 0 0 1 0 6.4M2.7 2.7a7.5 7.5 0 0 0 0 10.6m10.6-10.6a7.5 7.5 0 0 1 0 10.6" />
+        </svg>
+        Live
+      </span>
+    </div>
+    <p class="tile-copy">Expedition is a travel tracking application that helps you save memories from all the places you’ve visited. You can decide on which lists you want to include - continents, countries, US states, national parks, world heritage sites, sport venues and more - mark the dates you visited, save your favorite memories, leave a voice memo, and upload photos.
+      <br><br>
+      When the trip deserves more than a photo on your phone, send it home as a postcard! I built a custom postcard composer within the application and connected that to a print-on-demand API that lets you mail your postcard anywhere in the United States. The checkout flow is hosted in the application using the Stripe Payment Element and Stripe Tax solutions.
+      <br><br>
+      The iOS application is the most robust product at this time, but I am currently building an equivalent Android version and plan to update my web application to create parity across the 3 platforms.
+      <br><br>
+      Tech Stack: Swift (iOS), JavaScript (Web), Kotlin (Android), Supabase (Database, Auth, Storage, Edge Functions), Stripe (Payment Element, Tax, Webhooks), PostGrid Print and Mail API.
+    </p>
     <div class="expedition-downloads">
       <a href="https://apps.apple.com/us/app/expedition-travel-atlas/id6829112861" target="_blank" rel="noopener" class="tile-cta expedition-download" aria-label="Download Expedition: Travel Atlas on the App Store">
         iOS
@@ -679,7 +734,16 @@
       </div><!-- closes tile-photo tile-carousel -->
       <div class="tile-body">
         <div class="tile-kicker">iOS / Web App</div>
-        <div class="tile-headline">Math Flashcards</div>
+        <div class="tile-headline tile-headline-live">
+          <span>Math Flashcards</span>
+          <span class="project-live-badge">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="1.75" fill="currentColor" stroke="none" />
+              <path d="M4.8 4.8a4.5 4.5 0 0 0 0 6.4m6.4-6.4a4.5 4.5 0 0 1 0 6.4M2.7 2.7a7.5 7.5 0 0 0 0 10.6m10.6-10.6a7.5 7.5 0 0 1 0 10.6" />
+            </svg>
+            Live
+          </span>
+        </div>
         <p class="tile-copy">I made an Android version of this mobile-app ~12 years ago. I have always been passionate about education technology and wanted to build a tool that kids could use to practice
           some basic arithmetic. I reworked the Android application into an iOS version where you can select from Addition, Subtraction, Multiplication and Division with adjustable difficulty settings. I also included some
           other challenge modes (percentages, square roots, order of operations) and allow users to save test results and high scores.
@@ -747,7 +811,16 @@
       </div>
       <div class="tile-body">
         <div class="tile-kicker">JavaScript / HTML / CSS</div>
-        <div class="tile-headline">Website</div>
+        <div class="tile-headline tile-headline-live">
+          <span>Website</span>
+          <span class="project-live-badge">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="1.75" fill="currentColor" stroke="none" />
+              <path d="M4.8 4.8a4.5 4.5 0 0 0 0 6.4m6.4-6.4a4.5 4.5 0 0 1 0 6.4M2.7 2.7a7.5 7.5 0 0 0 0 10.6m10.6-10.6a7.5 7.5 0 0 1 0 10.6" />
+            </svg>
+            Live
+          </span>
+        </div>
         <p class="tile-copy">Made the old-fashioned way! A quick refresher on web development to reacquaint myself with JS/HTML/CSS and spinning up a new domain and server - plus some fun practicing my web design skills.</p>
       </div>
     </div>

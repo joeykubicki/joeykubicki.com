@@ -116,6 +116,7 @@ initCarousel('ce', 6);
 initCarousel('ic', 5);
 initCarousel('food', 4);
 initCarousel('math', 2);
+initCarousel('expedition', 3);
 initCarousel('bandit', 3);
 initCarousel('api-lab', 3);
 initCarousel('study-buddy', 5);
