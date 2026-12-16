@@ -13,7 +13,7 @@ Live at **joeykubicki.com**, hosted as a static site on Cloudflare Pages.
 The repo holds three things:
 1. The **root site** — a single-page, four-tab personal site (About / Travel / Projects / Resume).
 2. **Nested project apps** in subfolders, each deployed at `joeykubicki.com/<folder>/`.
-3. The **assets** — `photos/` and the resume PDF — served from this same deploy.
+3. The **assets** — `resources/` and the resume PDF — served from this same deploy.
 
 ## Hard constraints (do not violate)
 
@@ -66,7 +66,7 @@ Projects live in `#projects` inside `.newspaper-grid`. Copy an existing `.news-t
 
 ```html
 <div class="news-tile">
-  <div class="tile-photo"><img src="https://joeykubicki.com/photos/NAME.png" alt="…" /></div>
+  <div class="tile-photo"><img src="resources/projects-images/NAME.png" alt="…" /></div>
   <div class="tile-body">
     <div class="tile-kicker">Tech / Stack / Tags</div>
     <div class="tile-headline">Project Name</div>
@@ -91,9 +91,9 @@ Trips live in `#travel` inside `.trip-tiles`. Each `.trip-tile` is `.trip-left` 
 
 ## Assets and images
 
-- **All images live in `photos/` in this repo** and deploy with the site.
-- Markup references them by **absolute URL**: `https://joeykubicki.com/photos/name.jpg`. This is the established convention — match it for new images. Note the tradeoff it creates: **local preview loads production images**, so a newly added photo shows as broken until it's pushed. (Functionally, `/photos/name.jpg` would resolve to the identical file on the same deploy — the absolute form is a stylistic choice, not a hosting requirement.)
-- `photos/` is ~63 MB. Compress before adding; don't let it balloon.
+- **All images live in `resources/` in this repo** and deploy with the site. Section folders are `about-me-images/`, `travel-images/`, and `projects-images/`. The favicon is `resources/favicon.ico`.
+- Root-site markup uses **relative paths** such as `resources/projects-images/NAME.png`, so local previews and production load the same checked-out files. Match this convention for new images.
+- Compress images before adding; don't let `resources/` balloon.
 - Naming convention: `<short-id>-<n>.jpg` matching the carousel id (`nz-1.jpg`, `bandit-3.jpeg`, `mc-4.png`). Extensions are inconsistent (`.jpg`/`.jpeg`/`.png`) — **always check the real filename**, don't assume `.jpg`.
 - `Joey_Kubicki_Resume.pdf` sits at the root and is linked from the Resume tab's download button. Replacing it is a straight file swap, same filename.
 
@@ -128,7 +128,7 @@ To change this app: edit the source project, rebuild, and copy the fresh `dist/`
 
 - The **root site** is plain HTML — open `index.html` directly in a browser, no server needed.
 - **`travel-tracker-2/` is an ES module** and must be served over HTTP (`npx serve .` from the repo root, then visit `/travel-tracker-2/`). It will not work over `file://`.
-- Remember: images load from production regardless of how you preview.
+- Images use relative `resources/` paths and load from the local checkout during preview.
 
 ## Backends (the live open question)
 
@@ -152,4 +152,4 @@ Note that `travel-tracker-2` solves the same problem differently — Firebase as
 - Every `getElementById` / `id=` pair must match: `track-<id>`, `dots-<id>`, `carousel-<id>`.
 - For carousels: slide count == dot count == the N in `initCarousel`.
 - Load the page and click through **all four tabs**, then check **mobile** (the hamburger drawer, and the single-column stacking in the `@media` block). The owner checks mobile.
-- Confirm new image filenames and extensions match exactly what's in `photos/`.
+- Confirm new image filenames and extensions match exactly what's in `resources/` and its section subfolders.

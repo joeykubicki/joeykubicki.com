@@ -917,3 +917,57 @@ nav {
   padding: 13px 26px;
   font-size: 0.95rem;
 }
+
+
+/* Expedition downloads: matching 162 × 48 buttons for each platform. */
+.expedition-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px 16px;
+  margin-top: 24px;
+}
+
+.expedition-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 162px;
+  width: 162px;
+  height: 48px;
+  margin-top: 0;
+  padding: 0 10px;
+  border: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+}
+
+.expedition-download:focus-visible {
+  outline: 2px solid var(--blue-accent);
+  outline-offset: 4px;
+}
+
+.expedition-google-play {
+  display: flex;
+  flex: 0 0 162px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.expedition-download:disabled {
+  flex: none;
+  cursor: not-allowed;
+}
+
+.expedition-download:disabled:hover {
+  background: var(--blue-mid);
+}
+
+.expedition-coming-soon {
+  font-size: 0.72rem;
+  color: var(--ink-light);
+}
