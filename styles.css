@@ -319,7 +319,8 @@ nav {
 }
 
 .project-live-badge,
-.project-archived-badge {
+.project-archived-badge,
+.project-development-badge {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -336,12 +337,14 @@ nav {
   text-transform: uppercase;
 }
 
-.project-archived-badge {
+.project-archived-badge,
+.project-development-badge {
   background: var(--archived-accent);
 }
 
 .project-live-badge svg,
-.project-archived-badge svg {
+.project-archived-badge svg,
+.project-development-badge svg {
   width: 12px;
   height: 12px;
   flex-shrink: 0;
