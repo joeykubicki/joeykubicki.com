@@ -107,6 +107,7 @@ if (projectDirectory) {
 }
 
 // Initialise carousels — add a new line here for each trip you add
+initCarousel('kr', 1);
 initCarousel('nz', 5);
 initCarousel('tw', 4);
 initCarousel('ihk', 5);
@@ -118,6 +119,6 @@ initCarousel('food', 4);
 initCarousel('math', 2);
 initCarousel('expedition', 3);
 initCarousel('bandit', 3);
-initCarousel('api-lab', 3);
+initCarousel('api-lab', 5);
 initCarousel('study-buddy', 5);
 

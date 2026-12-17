@@ -203,6 +203,31 @@
       </div>
       <div class="trip-tiles">
 
+        <!-- TRIP: South Korea -->
+        <div class="trip-tile">
+          <div class="trip-left">
+            <div class="trip-title">South Korea</div>
+            <div class="trip-subtitle">November 2026</div>
+            <div class="trip-rule"></div>
+            <p class="trip-text">Traveled to South Korea for a college friend's wedding, spent my first and half in Seoul trying new foods, catching up with old friends and working on some personal projects. Then we all flew down to Jeju Island for the most beautiful wedding ceremony. I stayed aftewards and completed the Jeju Fantasy Bike Path around the entire island! Cycled with a friend from the wedding and we completed ~155 miles in 4 days!</p>
+          </div>
+          <div class="carousel" id="carousel-kr">
+            <div class="carousel-track" id="track-kr">
+              <div class="carousel-slide carousel-slide-placeholder">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="6" width="32" height="28" rx="3" />
+                  <circle cx="14" cy="15" r="3" />
+                  <path d="m4 29 10-9 7 6 6-9 9 12" />
+                </svg>
+                <span>South Korea photos coming soon</span>
+              </div>
+            </div>
+            <div class="carousel-dots" id="dots-kr">
+              <button class="carousel-dot active" onclick="goTo('kr',0)" aria-label="Show South Korea photo placeholder"></button>
+            </div>
+          </div>
+        </div>
+
         <!-- TRIP 1: New Zealand -->
         <div class="trip-tile">
           <div class="trip-left">
@@ -685,6 +710,12 @@
           <div class="carousel-slide">
             <img src="resources/projects-images/api-lab-3.png" alt="API Lab" />
           </div>
+          <div class="carousel-slide">
+            <img src="resources/projects-images/api-lab-4.png" alt="API Lab" />
+          </div>
+          <div class="carousel-slide">
+            <img src="resources/projects-images/api-lab-5.png" alt="API Lab" />
+          </div>
         </div><!-- closes carousel-track -->
         <button class="carousel-btn carousel-prev" onclick="slide('api-lab',-1)">&#8249;</button>
         <button class="carousel-btn carousel-next" onclick="slide('api-lab', 1)">&#8250;</button>
@@ -692,6 +723,8 @@
           <button class="carousel-dot active" onclick="goTo('api-lab',0)"></button>
           <button class="carousel-dot" onclick="goTo('api-lab',1)"></button>
           <button class="carousel-dot" onclick="goTo('api-lab',2)"></button>
+          <button class="carousel-dot" onclick="goTo('api-lab',3)"></button>
+          <button class="carousel-dot" onclick="goTo('api-lab',4)"></button>
         </div>
       </div><!-- closes tile-photo tile-carousel -->
       <div class="tile-body">
@@ -704,7 +737,20 @@
             Ongoing Development
           </span>
         </div>
-        <p class="tile-copy">A playground for exploring public APIs without writing any code. Pick a category — space, weather, national parks, and more — configure the parameters for a request, watch the URL build itself as you fill in the form, and send it to see the raw response come back.
+        <p class="tile-copy">The API Lab started as my personal sandbox to connect to as many free, publically accesible APIs as I could find.
+          There is no clear vision for the product other than testing and exploring new ideas.
+          I use an agentic vetting process to ensure the APIs are stable, well documented and free to use with sufficient quota - 
+          the process uses documentation and changelogs plus live probes of successful requests, errors, pagination, latency, and credential leakage, with findings recorded before implementation.
+          <br><br>
+          I have connected to over 25 free APIs so far including NASA, NOAA, OpenWeather, NWS, iNaturalist and many more. 
+          Then I added connections to Exa and Google BigQuery to expand my available datasets, and OpenAI to be used as a facilitaor confined to my API Lab.
+          <br><br>
+          <b>Phase 1:</b> Open the individual APIs, run test calls and examine the results.<br> 
+          <b>Phase 2:</b> Add a Testing Mode which allows you to run multiple APIs in side-by-sidepanels to see if the data could be aggregated. <br> 
+          <b>Phase 3:</b> I connected ChatGPT via API and confined it within my sandbox so it could only answer a request using the available APIs. <br>
+          <b>Phase 4:</b> Assets! I am using ChatGPT to generate PDFs, slides and documents from the API panels in Test Mode. <br>
+
+    
         </p>
       </div>
     </div>
