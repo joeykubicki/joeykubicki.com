@@ -28,7 +28,7 @@ Three files, no dependencies beyond Google Fonts:
 
 - **`index.html`** (~800 lines) — all four sections live in this one file, inline. Each is a `<section id="…" class="section">`; exactly one carries `.active` at a time.
 - **`styles.css`** (~800 lines) — every style. `:root` CSS variables at the top for the palette (navy sidebar gradient `--blue-dark/mid/light`, newsprint `--page-bg: #f4f1ec`, `--ink`, `--rule`). Section dividers are `/* ── NAME ── */` comments. One `@media` block at the bottom handles all mobile.
-- **`main.js`** (~80 lines) — three responsibilities only: tab nav, the mobile hamburger drawer, and the carousel registry.
+- **`main.js`** (~140 lines) — tab nav, background image loading, the mobile hamburger drawer, the carousel registry, and the Projects directory scroll-spy.
 
 **Design language:** an editorial / newspaper aesthetic. Playfair Display for headlines, Lato for body. White tiles with soft shadows on a warm off-white page, thin rules as separators. Keep it restrained.
 
@@ -66,7 +66,7 @@ Projects live in `#projects` inside `.newspaper-grid`. Copy an existing `.news-t
 
 ```html
 <div class="news-tile">
-  <div class="tile-photo"><img src="resources/projects-images/NAME.png" alt="…" /></div>
+  <div class="tile-photo"><img data-src="resources/projects-images/NAME.webp" alt="…" /></div>
   <div class="tile-body">
     <div class="tile-kicker">Tech / Stack / Tags</div>
     <div class="tile-headline">Project Name</div>
@@ -92,9 +92,10 @@ Trips live in `#travel` inside `.trip-tiles`. Each `.trip-tile` is `.trip-left` 
 ## Assets and images
 
 - **All images live in `resources/` in this repo** and deploy with the site. Section folders are `about-me-images/`, `travel-images/`, and `projects-images/`. The favicon is `resources/favicon.ico`.
-- Root-site markup uses **relative paths** such as `resources/projects-images/NAME.png`, so local previews and production load the same checked-out files. Match this convention for new images.
-- Compress images before adding; don't let `resources/` balloon.
-- Naming convention: `<short-id>-<n>.jpg` matching the carousel id (`nz-1.jpg`, `bandit-3.jpeg`, `mc-4.png`). Extensions are inconsistent (`.jpg`/`.jpeg`/`.png`) — **always check the real filename**, don't assume `.jpg`.
+- Root-site markup uses **relative paths** such as `resources/projects-images/NAME.webp`, so local previews and production load the same checked-out files. Match this convention for new images.
+- **Images ship as WebP, quality 90, resized to about 2x their drawn width or more.** Width caps: travel 1200, Bandit 1100, other About photos 1600, phone screenshots 800, wide project screenshots 1800. Never upscale. With Homebrew's `webp`: `cwebp -metadata icc -m 6 -q 90 -resize 1200 0 in.jpg -o out.webp` (drop `-resize` if the image is already narrower). For phone photos, check the result isn't sideways: `cwebp` ignores EXIF rotation.
+- **About and sidebar images use `src`; Travel and Projects images use `data-src`.** `loadImages` in `main.js` starts the `data-src` ones in the background once About has loaded, or right away if their tab is opened.
+- Naming convention: `<short-id>-<n>.webp` matching the carousel id (`nz-1.webp`, `bandit-3.webp`, `mc-4.webp`).
 - `Joey_Kubicki_Resume.pdf` sits at the root and is linked from the Resume tab's download button. Replacing it is a straight file swap, same filename.
 
 ## Nested projects

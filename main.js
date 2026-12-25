@@ -6,7 +6,9 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById(btn.dataset.target).classList.add('active');
+    const section = document.getElementById(btn.dataset.target);
+    section.classList.add('active');
+    loadImages(section);
     if (projectDirectory) {
       projectDirectory.classList.toggle('visible', btn.dataset.target === 'projects');
     }
@@ -14,6 +16,18 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     closeMobileMenu();
   });
 });
+
+// ── BACKGROUND IMAGE LOADING ──
+// Images outside the About tab use data-src, so they don't compete with the first page load.
+// They all start downloading once About has finished, or sooner if their tab is opened.
+function loadImages(root) {
+  root.querySelectorAll('img[data-src]').forEach(img => {
+    img.src = img.dataset.src;
+    img.removeAttribute('data-src');
+  });
+}
+
+window.addEventListener('load', () => loadImages(document));
 
 // ── MOBILE HAMBURGER ──
 const hamburger = document.getElementById('hamburger');
